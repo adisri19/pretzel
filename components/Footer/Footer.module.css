@@ -1,0 +1,269 @@
+.footer {
+  --night: #24130b;
+  position: relative;
+  background: var(--night);
+  color: var(--color-milk);
+  padding-bottom: calc(var(--bar-h) + 2rem);
+}
+
+@media (min-width: 768px) {
+  .footer {
+    padding-bottom: 2.5rem;
+  }
+}
+
+.hill {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 100%;
+  height: clamp(2.5rem, 5vw, 5rem);
+  fill: var(--night);
+  display: block;
+}
+
+.skyDecor {
+  position: absolute;
+  inset: 1.5rem 0 auto;
+  height: 16rem;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.moon {
+  aspect-ratio: 1;
+  width: clamp(2.6rem, 4vw, 3.6rem);
+  box-shadow: inset -0.85rem 0.25rem 0 0 var(--color-honey-soft);
+  filter: drop-shadow(0 0 18px rgba(251, 227, 180, 0.35));
+  border-radius: 50%;
+  position: absolute;
+  top: 10%;
+  right: 9%;
+  rotate: -18deg;
+}
+
+.inner {
+  position: relative;
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-top: 5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 3rem;
+}
+
+.headline {
+  color: var(--color-honey-soft);
+}
+
+.tagline {
+  margin-top: 1.25rem;
+  max-width: 28rem;
+  color: rgba(255, 253, 248, 0.8);
+}
+
+.basketWrap {
+  order: 4;
+}
+
+.basket {
+  --bw: clamp(14rem, 24vw, 19rem);
+  width: var(--bw);
+  aspect-ratio: 300 / 240;
+  margin-left: calc(var(--bw) * -0.36);
+  position: relative;
+}
+
+.basketBack,
+.basketPup,
+.basketFront {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.basketBack {
+  z-index: 1;
+  pointer-events: none;
+}
+
+.basketPup {
+  z-index: 10;
+}
+
+.basketFront {
+  z-index: 25;
+  pointer-events: none;
+}
+
+.basketHollow {
+  fill: #5d3519;
+  stroke: var(--color-cocoa);
+  stroke-width: 3px;
+}
+
+.basketRimLine {
+  fill: none;
+  stroke: var(--color-cocoa);
+  stroke-width: 13px;
+  stroke-linecap: round;
+}
+
+.basketRim {
+  fill: none;
+  stroke: #e8b46c;
+  stroke-width: 7.5px;
+  stroke-linecap: round;
+}
+
+.basketBody {
+  fill: #d9a05a;
+  stroke: var(--color-cocoa);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.basketWeave {
+  fill: none;
+  stroke: rgba(42, 23, 14, 0.28);
+  stroke-width: 2.6px;
+  stroke-linecap: round;
+}
+
+.basketStakes {
+  stroke: rgba(42, 23, 14, 0.15);
+}
+
+.colLabel {
+  font-size: 1.125rem;
+  color: var(--color-honey);
+}
+
+.linkList,
+.contactList {
+  margin-top: 1rem;
+  list-style: none;
+  display: grid;
+  gap: 0.65rem;
+  color: rgba(255, 253, 248, 0.9);
+}
+
+.navLink {
+  font-weight: 600;
+  text-underline-offset: 4px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.navLink:hover {
+  color: var(--color-honey);
+  text-decoration: underline;
+}
+
+.contactLink {
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-word;
+  transition: color 0.2s ease;
+}
+
+.contactLink:hover {
+  color: var(--color-honey);
+}
+
+.socialList {
+  margin-top: 1.5rem;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.socialPill {
+  display: inline-flex;
+  align-items: center;
+  height: 2.75rem;
+  border-radius: 999px;
+  border: 2px solid rgba(255, 253, 248, 0.3);
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.socialPill:hover {
+  border-color: var(--color-honey);
+  color: var(--color-honey);
+}
+
+.bottomBar {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 253, 248, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: rgba(255, 253, 248, 0.6);
+}
+
+.copyBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.bottomLogo {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+.bottomNote {
+  font-size: 1rem;
+  color: rgba(242, 190, 107, 0.8);
+}
+
+@media (min-width: 768px) {
+  .inner {
+    padding-top: 7rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 3rem;
+    row-gap: 1.5rem;
+  }
+
+  .brandIntro {
+    grid-column: span 5 / span 5;
+  }
+
+  .basketWrap {
+    order: 0;
+    grid-column: 1 / span 5;
+    grid-row-start: 2;
+  }
+
+  .navCol {
+    grid-column: 7 / span 3;
+    grid-row: 1 / span 2;
+  }
+
+  .contactCol {
+    grid-column: 10 / span 3;
+    grid-row: 1 / span 2;
+  }
+
+  .bottomBar {
+    flex-direction: row;
+    align-items: center;
+  }
+}
