@@ -1,0 +1,444 @@
+.stop {
+  display: block;
+}
+
+.buddy {
+  width: 100%;
+  display: block;
+  position: relative;
+}
+
+.buddy[data-interactive="true"] {
+  pointer-events: auto;
+  cursor: url(/cursor/paw-press.svg) 9 6, pointer;
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Facing left mirror */
+.buddy[data-facing="left"] .svg {
+  transform: scaleX(-1);
+}
+
+/* Interactive speech bubble */
+.bubble {
+  border: 2.5px solid var(--color-cocoa);
+  background: var(--color-milk);
+  color: var(--color-cocoa);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 30% 100%;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.25rem;
+  padding: 0.3rem 0.85rem 0.35rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  position: absolute;
+  bottom: 86%;
+  left: 72%;
+  translate: -50%;
+  scale: 0.4;
+  box-shadow: 2px 3px rgba(42, 23, 14, 0.18);
+  transition: scale 0.4s var(--ease-pounce), opacity 0.18s ease-out;
+  z-index: 6;
+}
+
+.buddy[data-facing="left"] .bubble {
+  left: 28%;
+}
+
+.bubble[data-show="true"] {
+  opacity: 1;
+  scale: 1;
+}
+
+@keyframes tp-heart-rise {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.5) rotate(-8deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-42%, -12px) scale(1.1) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-60%, -44px) scale(0.95) rotate(-10deg);
+  }
+}
+
+.heart {
+  color: var(--color-toffee);
+  text-shadow: 0 1px 0 var(--color-milk);
+  font-size: 1.4rem;
+  line-height: 1;
+  position: absolute;
+  bottom: 92%;
+  left: 56%;
+  pointer-events: none;
+  z-index: 7;
+  animation: tp-heart-rise 1s var(--ease-silk) forwards;
+}
+
+.buddy[data-facing="left"] .heart {
+  left: 44%;
+}
+
+/* Idle breathing & blinking for non-running poses */
+@keyframes tp-breathe {
+  50% {
+    scale: 1 1.014;
+  }
+}
+
+@keyframes tp-blink-open {
+  0%,
+  92%,
+  97%,
+  100% {
+    opacity: 1;
+  }
+  94.5% {
+    opacity: 0;
+  }
+}
+
+@keyframes tp-blink-shut {
+  0%,
+  92%,
+  97%,
+  100% {
+    opacity: 0;
+  }
+  94.5% {
+    opacity: 1;
+  }
+}
+
+@keyframes tp-ear-twitch {
+  0%,
+  84%,
+  100% {
+    rotate: 0deg;
+  }
+  87% {
+    rotate: -11deg;
+  }
+  90% {
+    rotate: 5deg;
+  }
+  93% {
+    rotate: -2deg;
+  }
+}
+
+@keyframes tp-wag {
+  0%,
+  100% {
+    rotate: -12deg;
+  }
+  50% {
+    rotate: 18deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .buddy:not([data-pose="run"]) .svg {
+    transform-origin: 70% 66%;
+    animation: 3.8s ease-in-out infinite tp-breathe;
+  }
+
+  .buddy:not([data-pose="bow"]) [data-p="open"] {
+    animation: 6.2s var(--blink-delay, 0s) infinite tp-blink-open;
+  }
+
+  .buddy:not([data-pose="bow"]) [data-p="shut"] {
+    animation: 6.2s var(--blink-delay, 0s) infinite tp-blink-shut;
+  }
+
+  .buddy [data-p="earR"] {
+    transform-box: view-box;
+    transform-origin: 250px 82px;
+    animation: 7.4s ease-in-out 2.2s infinite tp-ear-twitch;
+  }
+}
+
+/* Excited state on pet/click */
+.buddy[data-excited="true"] [data-p="open"],
+.buddy[data-excited="true"] [data-p="shut"] {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+.buddy[data-excited="true"] [data-p="happy"] {
+  opacity: 1 !important;
+}
+
+.buddy[data-excited="true"] [data-p="mouth"] {
+  opacity: 1;
+}
+
+.buddy[data-excited="true"] [data-p="tail"] {
+  animation: 0.24s ease-in-out infinite tp-wag;
+}
+
+/* ==========================================================================
+   Pose: run (curtain intro)
+   ========================================================================== */
+.buddy[data-pose="run"] [data-p="haunch"],
+.buddy[data-pose="run"] [data-p="ledge"] {
+  display: none;
+}
+
+@keyframes runTrotA {
+  0%,
+  100% {
+    transform: translate(94px, 192px) rotate(-14deg);
+  }
+  50% {
+    transform: translate(94px, 186px) rotate(18deg);
+  }
+}
+
+@keyframes runTrotB {
+  0%,
+  100% {
+    transform: translate(110px, 194px) rotate(14deg);
+  }
+  50% {
+    transform: translate(110px, 188px) rotate(-16deg);
+  }
+}
+
+@keyframes runTrotC {
+  0%,
+  100% {
+    transform: translate(168px, 192px) rotate(16deg);
+  }
+  50% {
+    transform: translate(168px, 185px) rotate(-16deg);
+  }
+}
+
+@keyframes runTrotD {
+  0%,
+  100% {
+    transform: translate(186px, 194px) rotate(-14deg);
+  }
+  50% {
+    transform: translate(186px, 188px) rotate(16deg);
+  }
+}
+
+@keyframes runBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .buddy[data-pose="run"] [data-p="root"] {
+    animation: runBounce 0.36s ease-in-out infinite;
+  }
+
+  .buddy[data-pose="run"] [data-p="bf"] {
+    animation: runTrotA 0.36s ease-in-out infinite;
+  }
+
+  .buddy[data-pose="run"] [data-p="bn"] {
+    animation: runTrotB 0.36s ease-in-out infinite;
+  }
+
+  .buddy[data-pose="run"] [data-p="ff"] {
+    animation: runTrotC 0.36s ease-in-out infinite;
+  }
+
+  .buddy[data-pose="run"] [data-p="fn"] {
+    animation: runTrotD 0.36s ease-in-out infinite;
+  }
+
+  .buddy[data-pose="run"] [data-p="tail"] {
+    animation: tp-wag 0.4s ease-in-out infinite;
+  }
+}
+
+/* ==========================================================================
+   Pose: peek (hero quilt)
+   ========================================================================== */
+.buddy[data-pose="peek"] [data-p="shadow"] {
+  display: none;
+}
+
+.buddy[data-pose="peek"] [data-p="body"],
+.buddy[data-pose="peek"] [data-p="haunch"] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.buddy[data-pose="peek"] [data-p="head"] {
+  transform: translateY(18px);
+}
+
+.buddy[data-pose="peek"] [data-p="ledge"] {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Pose: sit (Meet / Paths / Chat / Passport / Dusk / Pages)
+   ========================================================================== */
+.buddy[data-pose="sit"] [data-p="ledge"] {
+  display: none;
+}
+
+.buddy[data-pose="sit"] [data-p="body"] {
+  transform: translate(0, -2px) rotate(-24deg);
+  transform-origin: 196px 206px;
+}
+
+.buddy[data-pose="sit"] [data-p="bf"],
+.buddy[data-pose="sit"] [data-p="bn"] {
+  opacity: 0;
+}
+
+.buddy[data-pose="sit"] [data-p="ff"] {
+  transform: translate(168px, 192px) rotate(24deg);
+}
+
+.buddy[data-pose="sit"] [data-p="fn"] {
+  transform: translate(186px, 194px) rotate(24deg);
+}
+
+.buddy[data-pose="sit"] [data-p="tail"] {
+  transform: rotate(34deg);
+}
+
+.buddy[data-pose="sit"] [data-p="head"] {
+  transform: translate(-10px, -6px);
+}
+
+.buddy[data-pose="sit"] [data-p="haunch"] {
+  opacity: 1;
+  transform: translateY(1.44px);
+}
+
+/* ==========================================================================
+   Pose: tilt (FAQ night)
+   ========================================================================== */
+.buddy[data-pose="tilt"] [data-p="ledge"] {
+  display: none;
+}
+
+.buddy[data-pose="tilt"] [data-p="body"] {
+  transform: translate(0, -2px) rotate(-24deg);
+  transform-origin: 196px 206px;
+}
+
+.buddy[data-pose="tilt"] [data-p="bf"],
+.buddy[data-pose="tilt"] [data-p="bn"] {
+  opacity: 0;
+}
+
+.buddy[data-pose="tilt"] [data-p="ff"] {
+  transform: translate(168px, 192px) rotate(24deg);
+}
+
+.buddy[data-pose="tilt"] [data-p="fn"] {
+  transform: translate(186px, 194px) rotate(24deg);
+}
+
+.buddy[data-pose="tilt"] [data-p="tail"] {
+  transform: rotate(34deg);
+}
+
+.buddy[data-pose="tilt"] [data-p="head"] {
+  transform-origin: 212px 135px;
+  transform: translate(-10px, -6px) rotate(-12deg);
+}
+
+@keyframes headTilt {
+  from {
+    transform: translate(-10px, -6px) rotate(-10deg);
+  }
+  to {
+    transform: translate(-10px, -6px) rotate(-15deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .buddy[data-pose="tilt"] [data-p="head"] {
+    animation: headTilt 2.8s ease-in-out infinite alternate;
+  }
+}
+
+/* ==========================================================================
+   Pose: snug (Footer basket)
+   ========================================================================== */
+.buddy[data-pose="snug"] [data-p="shadow"],
+.buddy[data-pose="snug"] [data-p="haunch"],
+.buddy[data-pose="snug"] [data-p="bf"],
+.buddy[data-pose="snug"] [data-p="bn"],
+.buddy[data-pose="snug"] [data-p="ff"],
+.buddy[data-pose="snug"] [data-p="fn"] {
+  display: none;
+}
+
+.buddy[data-pose="snug"] [data-p="body"] {
+  opacity: 0;
+}
+
+.buddy[data-pose="snug"] [data-p="head"] {
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   Pose: bow (Welcome home house)
+   ========================================================================== */
+.buddy[data-pose="bow"] [data-p="ledge"] {
+  display: none;
+}
+
+.buddy[data-pose="bow"] [data-p="bf"],
+.buddy[data-pose="bow"] [data-p="bn"] {
+  opacity: 0;
+}
+
+.buddy[data-pose="bow"] [data-p="body"] {
+  transform: translate(0, 2px) rotate(15deg);
+  transform-origin: 196px 206px;
+}
+
+.buddy[data-pose="bow"] [data-p="ff"] {
+  transform: translate(168px, 192px) rotate(-15deg);
+}
+
+.buddy[data-pose="bow"] [data-p="fn"] {
+  transform: translate(186px, 194px) rotate(-15deg);
+}
+
+.buddy[data-pose="bow"] [data-p="head"] {
+  transform: translate(14px, 30px);
+}
+
+.buddy[data-pose="bow"] [data-p="open"],
+.buddy[data-pose="bow"] [data-p="shut"] {
+  opacity: 0;
+}
+
+.buddy[data-pose="bow"] [data-p="happy"] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .buddy[data-pose="bow"] [data-p="tail"] {
+    animation: 0.45s ease-in-out infinite tp-wag;
+  }
+}
