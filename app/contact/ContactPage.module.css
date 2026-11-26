@@ -1,0 +1,273 @@
+.scene {
+  min-height: 85vh;
+  padding-block: clamp(2.5rem, 6vh, 4.5rem) clamp(4rem, 8vh, 6.5rem);
+}
+
+.inner {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.header {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 1024px) {
+  .header {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: end;
+    gap: 2.5rem;
+  }
+}
+
+.lede {
+  color: var(--ink-soft);
+}
+
+.grid {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: 5fr 7fr;
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+.infoCol {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.directCards {
+  display: grid;
+  gap: 1rem;
+}
+
+.cardRow {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+
+.infoCard {
+  border: 3px solid var(--cocoa);
+  border-radius: 1.15rem;
+  background: var(--milk);
+  padding: 1rem 1.2rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.cardLabel {
+  color: var(--rust);
+  font-size: 1.05rem;
+}
+
+.cardVal {
+  font-weight: 700;
+  color: var(--cocoa);
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.cardVal:hover {
+  text-decoration: underline;
+}
+
+.shopfront {
+  border: 3px solid var(--cocoa);
+  border-radius: 1.25rem;
+  background: linear-gradient(#fff1d8, #fbe3b4);
+  overflow: hidden;
+}
+
+.shopfront::before {
+  content: "";
+  display: block;
+  height: 1.85rem;
+  border-bottom: 3px solid var(--cocoa);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--toffee) 0 1.4rem,
+    var(--milk) 1.4rem 2.8rem
+  );
+}
+
+.visit {
+  padding: 1.4rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .visit {
+    grid-template-columns: 1fr 10.5rem;
+    align-items: end;
+  }
+}
+
+.visitCopy {
+  display: grid;
+  gap: 0.65rem;
+  justify-items: start;
+}
+
+.visitCopy h2 {
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.visitCopy p {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.address {
+  font-weight: 700;
+  color: var(--cocoa) !important;
+}
+
+.visitPhoto {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border: 3px solid var(--cocoa);
+  border-radius: 999px 999px 1rem 1rem;
+  background: var(--honey);
+  overflow: hidden;
+}
+
+.formCol {
+  position: relative;
+}
+
+.letterform,
+.sentState {
+  position: relative;
+  border: 3px solid var(--cocoa);
+  border-radius: 1.6rem;
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 1.75rem,
+      rgba(194, 98, 43, 0.25) 1.75rem 1.9rem,
+      transparent 0
+    ),
+    var(--milk);
+  padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.75rem) clamp(1.5rem, 4vw, 2.75rem) clamp(2.25rem, 5vw, 3.5rem);
+  box-shadow: 8px 10px 0 rgba(42, 23, 14, 0.16);
+}
+
+.stamp {
+  position: absolute;
+  top: -1.2rem;
+  right: 1.75rem;
+  width: 4.5rem;
+  aspect-ratio: 1;
+  border: 3px dashed var(--maplewood);
+  background: var(--honey);
+  color: var(--maplewood);
+  border-radius: 0.5rem;
+  display: grid;
+  place-items: center;
+  transform: rotate(6deg);
+}
+
+.greeting {
+  color: var(--rust);
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
+}
+
+.line {
+  margin-top: 0.9rem;
+  font-size: clamp(1.02rem, 1.45vw, 1.18rem);
+  line-height: 2.5;
+}
+
+.blank {
+  display: inline-block;
+  width: min(var(--size, 16ch), 100%);
+  vertical-align: baseline;
+}
+
+.blank input,
+.blank select {
+  width: 100%;
+  height: 2.2rem;
+  font-family: var(--font-scrawl);
+  font-size: 1.15rem;
+  color: var(--rust);
+  background: transparent;
+  border: 0;
+  border-bottom: 2.5px dashed rgba(42, 23, 14, 0.45);
+  border-radius: 0.3rem 0.3rem 0 0;
+  padding: 0 0.35rem;
+}
+
+.blankSelect {
+  width: min(22ch, 100%);
+}
+
+.blank input:focus-visible,
+.blank select:focus-visible {
+  background: rgba(251, 227, 180, 0.65);
+  border-bottom-style: solid;
+  border-bottom-color: var(--maplewood);
+  outline: none;
+}
+
+.noteArea {
+  margin-top: 1.25rem;
+  width: 100%;
+  border: 2px dashed rgba(42, 23, 14, 0.35);
+  border-radius: 0.9rem;
+  background: rgba(255, 241, 216, 0.35);
+  padding: 0.85rem 1rem;
+  font-family: var(--font-scrawl);
+  font-size: 1.12rem;
+  color: var(--rust);
+  resize: vertical;
+}
+
+.error {
+  margin-top: 0.75rem;
+  color: #b3261e;
+  font-weight: 600;
+}
+
+.sign {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sign p {
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+}
+
+.sentState {
+  display: grid;
+  gap: 1rem;
+}
+
+.sentBtns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.teddyWrap {
+  width: 9rem;
+  margin-left: auto;
+  margin-right: 1.5rem;
+  margin-top: -0.75rem;
+  pointer-events: none;
+}

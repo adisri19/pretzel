@@ -1,0 +1,431 @@
+.page {
+  background: linear-gradient(180deg, #fffdf8, #fff6e8 60%, #fffdf8);
+  padding-bottom: clamp(4.5rem, 9vw, 7rem);
+  overflow-x: clip;
+}
+
+.inner {
+  max-width: 110rem;
+  margin-inline: auto;
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.hero {
+  max-width: 60rem;
+}
+
+.lede {
+  margin-top: 1.4rem;
+  max-width: 48ch;
+  color: var(--color-cocoa-soft);
+}
+
+.grid {
+  margin-top: 3rem;
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 3.5rem;
+  }
+
+  .letterCol {
+    grid-column: 6 / span 7;
+    grid-row-start: 1;
+  }
+
+  .infoCol {
+    grid-column: 1 / span 5;
+    grid-row-start: 1;
+  }
+}
+
+.post {
+  position: relative;
+}
+
+.post[data-phase="sealing"],
+.post[data-phase="posting"] {
+  overflow: clip;
+}
+
+.letterform {
+  border: 3px solid var(--color-cocoa);
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0 calc(clamp(1.5rem, 4vw, 2.75rem) - 0.9rem),
+      rgba(194, 98, 43, 0.28) calc(clamp(1.5rem, 4vw, 2.75rem) - 0.9rem) calc(clamp(1.5rem, 4vw, 2.75rem) - 0.75rem),
+      transparent 0
+    ),
+    var(--color-milk);
+  color: var(--color-cocoa);
+  transform-origin: 50% 0;
+  border-radius: 1.6rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  position: relative;
+  box-shadow: 8px 10px rgba(42, 23, 14, 0.16);
+}
+
+.stamp {
+  aspect-ratio: 1;
+  border: 3px dashed var(--color-toffee-deep);
+  background: var(--color-honey-soft);
+  width: 4.75rem;
+  color: var(--color-toffee-deep);
+  border-radius: 0.5rem;
+  place-items: center;
+  display: grid;
+  position: absolute;
+  top: -1.25rem;
+  right: 2rem;
+  rotate: 6deg;
+}
+
+.stampPaw {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.greeting {
+  color: var(--color-toffee-ink);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+}
+
+.line {
+  margin-top: 0.9rem;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 2.55;
+}
+
+.blank {
+  width: min(var(--size, 15ch), 100%);
+  vertical-align: baseline;
+  display: inline-block;
+}
+
+.blank :is(input, select) {
+  width: 100%;
+  height: 2.2rem;
+  color: var(--color-toffee-ink);
+  font-family: var(--font-hand);
+  background: transparent;
+  border: 0;
+  border-bottom: 2.5px dashed rgba(42, 23, 14, 0.45);
+  border-radius: 0.3rem 0.3rem 0 0;
+  outline: none;
+  padding: 0 0.25rem;
+  font-size: 1.12rem;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+
+.blankSelect {
+  width: min(22ch, 100%);
+}
+
+.blank select {
+  appearance: none;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--color-toffee-deep) 50%) right 0.55rem center / 0.45rem 0.45rem no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--color-toffee-deep) 50%) right 0.2rem center / 0.45rem 0.45rem no-repeat;
+  text-overflow: ellipsis;
+  padding-right: 1.4rem;
+}
+
+.blank :is(input, select)::placeholder {
+  color: rgba(90, 58, 40, 0.5);
+}
+
+.blank :is(input, select):focus-visible {
+  border-bottom-style: solid;
+  border-bottom-color: var(--color-toffee-deep);
+  background-color: rgba(251, 227, 180, 0.6);
+}
+
+.blank :is(input, select)[aria-invalid="true"] {
+  background-color: rgba(249, 205, 191, 0.45);
+  border-bottom: 2.5px solid #b3261e;
+}
+
+.noteArea {
+  width: 100%;
+  color: var(--color-toffee-ink);
+  font-family: var(--font-hand);
+  resize: vertical;
+  background: repeating-linear-gradient(
+    transparent 0 calc(2.3rem - 2px),
+    rgba(42, 23, 14, 0.16) calc(2.3rem - 2px) 2.3rem
+  ) local;
+  border: 0;
+  outline: none;
+  margin-top: 1.1rem;
+  padding: 0 0.25rem;
+  font-size: 1.1rem;
+  line-height: 2.3rem;
+  display: block;
+}
+
+.noteArea:focus-visible {
+  background-color: rgba(251, 227, 180, 0.35);
+  border-radius: 0.4rem;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  height: 0;
+  width: 0;
+  overflow: hidden;
+}
+
+.alert {
+  background: var(--color-blush);
+  border-radius: 1rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1.1rem;
+}
+
+.alert ul {
+  margin-top: 0.35rem;
+  padding-left: 1.1rem;
+  font-size: 0.95rem;
+}
+
+.sign {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.6rem;
+  display: flex;
+}
+
+.sign p {
+  color: var(--color-cocoa-soft);
+  font-size: 1.1rem;
+}
+
+@keyframes tp-letter-fold {
+  55% {
+    opacity: 0.7;
+    transform: perspective(1100px) rotateX(62deg) scale(0.8);
+  }
+  to {
+    opacity: 0;
+    transform: perspective(1100px) rotateX(80deg) scale(0.35) translateY(30%);
+  }
+}
+
+.post[data-phase="sealing"] .letterform,
+.post[data-phase="posting"] .letterform {
+  animation: tp-letter-fold 0.65s var(--ease-snap) forwards;
+}
+
+.postScene {
+  pointer-events: none;
+  width: 14rem;
+  height: 26rem;
+  position: absolute;
+  bottom: 0.5rem;
+  left: 50%;
+  translate: -50%;
+}
+
+@keyframes tp-env-in {
+  0% {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes tp-env-post {
+  0% {
+    translate: -50%;
+    scale: 1;
+  }
+  35% {
+    translate: -50% -1.2rem;
+    scale: 0.92;
+  }
+  to {
+    translate: -50% 12.5rem;
+    scale: 0.55;
+  }
+}
+
+@keyframes tp-box-up {
+  to {
+    translate: -50%;
+  }
+}
+
+.envelope {
+  z-index: 1;
+  width: 11rem;
+  animation: tp-env-in 0.45s 0.15s var(--ease-pounce) both;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50%;
+}
+
+.post[data-phase="posting"] .envelope {
+  animation: tp-env-post 0.85s var(--ease-snap) forwards;
+}
+
+.postBox {
+  z-index: 2;
+  width: 13rem;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  translate: -50% 120%;
+}
+
+.post[data-phase="posting"] .postBox {
+  animation: tp-box-up 0.5s var(--ease-pounce) forwards;
+}
+
+@keyframes tp-sent-in {
+  0% {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.96);
+  }
+}
+
+.sentCard {
+  border: 3px solid var(--color-cocoa);
+  background: var(--color-honey);
+  color: var(--color-cocoa);
+  text-align: center;
+  animation: tp-sent-in 0.55s var(--ease-pounce) both;
+  border-radius: 1.6rem;
+  padding: clamp(2rem, 5vw, 3rem) 1.5rem;
+}
+
+.sentBoxSvg {
+  width: 8rem;
+  margin-inline: auto;
+  display: block;
+}
+
+.sentText {
+  max-width: 40ch;
+  margin: 1rem auto 0;
+}
+
+.sentActions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.letterTeddy {
+  margin-left: auto;
+  margin-right: 1.5rem;
+  margin-top: -0.75rem;
+  width: 9rem;
+}
+
+/* Direct Contact & Visit Showroom */
+.directCard {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.directList {
+  list-style: none;
+  display: grid;
+  gap: 1.5rem;
+}
+
+.directList li {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+
+.shopfront {
+  border: 3px solid var(--color-cocoa);
+  color: var(--color-cocoa);
+  background: linear-gradient(#fff1d8, #fbe3b4);
+  border-radius: 1.2rem;
+  position: relative;
+  overflow: hidden;
+  margin-top: 2.5rem;
+}
+
+.shopfront::before {
+  content: '';
+  border-bottom: 3px solid var(--color-cocoa);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-toffee) 0 1.4rem,
+    var(--color-milk) 1.4rem 2.8rem
+  );
+  height: 1.9rem;
+  display: block;
+}
+
+.visitCard {
+  padding: 1.5rem 1.75rem 1.75rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .visitCard {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    align-items: end;
+  }
+}
+
+.visitTitle {
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+
+.visitText {
+  margin-top: 0.75rem;
+  max-width: 38ch;
+  color: var(--color-cocoa-soft);
+}
+
+.visitAddr {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.addrPaw {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-toffee-deep);
+  flex: none;
+}
+
+.mapsBtn {
+  margin-top: 1.4rem;
+  background: var(--color-milk);
+}
+
+.visitPhoto {
+  aspect-ratio: 4 / 3;
+  border: 3px solid var(--color-cocoa);
+  background: var(--color-honey-soft);
+  border-radius: 999px 999px 1rem 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .visitPhoto {
+    aspect-ratio: 3 / 4;
+  }
+}
