@@ -1,0 +1,14 @@
+# Dependency & build artifacts
+node_modules/
+.next/
+out/
+build/
+.vercel
+
+# System & editor files
+.DS_Store
+*.pem
+
+# TypeScript build cache & Next generated types
+*.tsbuildinfo
+next-env.d.ts
