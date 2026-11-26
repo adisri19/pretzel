@@ -1,0 +1,9 @@
+.pulse {
+  animation: waPulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+  }
+}
