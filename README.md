@@ -6,10 +6,31 @@ Pretzel treats the browser canvas as a continuous atmospheric story rather than 
 
 ---
 
+## System Architecture
+
+```mermaid
+flowchart LR
+  Scroll["Scroll & Intersection Observers"] --> Surface["Chromatic Surface Engine\n(--sky-top / --sky-bottom / data-tone)"]
+  Scroll --> Pin["Pinned Horizontal Track\n(translate3d + floor parallax)"]
+  Scroll --> Rig["Vector Kinematics Rig\n(6 CSS-driven SVG poses)"]
+  Data["Typed Static Datasets\n(Catalog / Gallery / FAQ)"] --> SSG["Next.js 14 SSG Pipeline\n(52 Pre-Rendered Routes)"]
+  SSG --> Media["Self-Contained Media\n(AVIF/WebP + Inline MP4 + SVG Masks)"]
+  Surface --> Native["Native Top-Layer UI\n(<dialog>.showModal + closedby=any)"]
+```
+
+---
+
 ## Architectural Philosophy
 
 ### 1. Atmospheric Surface Progression
 Pages do not switch themes arbitrarily; vertical scroll maps to a deliberate chromatic arc driven exclusively by semantic CSS custom properties (`--sky-top`, `--sky-bottom`, `--ink`, `--ink-soft`, `[data-tone="light" | "dark"]`):
+
+| Zone | Sky Gradient | Ink Tone | Narrative Role |
+| --- | --- | --- | --- |
+| **Dawn Entry** | `#fffdf8` → `#fff1d8` | Deep Cocoa (`#2a170e`) | Opening statement, quilted lineup, and primary CTAs |
+| **Golden Hallway** | `#fff1d8` → `#fbe3b4` | Deep Cocoa (`#2a170e`) | Sticky horizontal track with 3D perspective doorways |
+| **Sunset Wall** | `#a65a30` → `#4d2b19` | Warm Milk (`#fffdf8`) | Masonry memory wall, serrated tape overlays, and lightbox |
+| **Midnight Archive** | `#4d2b19` → `#2f1a10` | Warm Milk (`#fffdf8`) | Twinkling starfield, interactive FAQ accordion, and horizon footer |
 
 - **Zero Utility-CSS Overhead**: Every layout container, responsive breakpoint, custom keyframe, and surface treatment lives in pure CSS (`app/globals.css`) paired with strictly scoped **CSS Modules** (`*.module.css`). There is no runtime style injection and zero third-party UI component dependencies.
 - **Variable Font Axes Control**: Typography leverages full variable-font parametric axes via `next/font/google`:
@@ -56,7 +77,7 @@ The recurring mascot character is built around a single hierarchical inline `<sv
 ```text
 app/
 ├── layout.tsx               # Root document, variable fonts, skip-link, intro veil, persistent chrome
-├── globals.css              # Design tokens, custom paw cursors, typography scale, motion primitives
+├── globals.css              # Design tokens, custom vector cursors, typography scale, motion primitives
 ├── page.tsx                 # 8-scene primary composition & JSON-LD structured data
 └── [routes]/                # Pre-rendered catalog, archive, masonry wall, journey guide, FAQ & contact views (52 static/SSG routes)
 
