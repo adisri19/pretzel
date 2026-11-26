@@ -1,0 +1,310 @@
+.hero {
+  min-height: calc(100svh - var(--header-h));
+  padding-top: var(--header-h);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: clip;
+}
+
+@keyframes tp-sunrise {
+  0% {
+    opacity: 0;
+    translate: -50% 16%;
+  }
+}
+
+.sun {
+  aspect-ratio: 1;
+  background: radial-gradient(
+    circle,
+    rgba(242, 190, 107, 0.42) 0,
+    rgba(251, 227, 180, 0.3) 38%,
+    transparent 66%
+  );
+  border-radius: 50%;
+  width: min(86vw, 58rem);
+  position: absolute;
+  top: 4%;
+  left: 50%;
+  translate: -50%;
+  pointer-events: none;
+  animation: tp-sunrise 2.6s var(--ease-silk) both;
+}
+
+.copy {
+  text-align: center;
+  padding-top: clamp(1rem, 4.5vh, 3.75rem);
+  position: relative;
+  z-index: 2;
+}
+
+.note {
+  color: var(--color-toffee-ink);
+  font-size: clamp(1.1rem, 1.7vw, 1.5rem);
+  display: inline-block;
+  position: relative;
+}
+
+.wavyUnderline {
+  position: absolute;
+  bottom: -0.45rem;
+  left: 0;
+  width: 100%;
+  height: 0.75rem;
+  color: var(--color-toffee);
+}
+
+.title {
+  max-width: 15ch;
+  margin: clamp(0.5rem, 1.6vh, 1.1rem) auto 0;
+  font-size: clamp(2.6rem, min(9.2vw, 11vh), 8.4rem);
+}
+
+.line {
+  display: block;
+}
+
+.lede {
+  max-width: 46ch;
+  color: var(--ink-soft);
+  margin: clamp(0.9rem, 2.2vh, 1.4rem) auto 0;
+  font-size: clamp(1.05rem, 1.25vw, 1.28rem);
+  line-height: 1.5;
+}
+
+.actions {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: clamp(1.1rem, 3vh, 2rem);
+  display: flex;
+}
+
+/* Stage bottom quilt & arched puppy lineup */
+.stage {
+  --quilt-h: clamp(4.5rem, 12vh, 8rem);
+  --tw: clamp(15rem, min(30vw, 46vh), 27rem);
+  --rise: clamp(0.75rem, 2.4vh, 1.75rem);
+  flex: 1;
+  min-height: clamp(14rem, 38vh, 25rem);
+  margin-top: clamp(0.5rem, 2vh, 1.5rem);
+  position: relative;
+}
+
+.teddyWrap {
+  left: calc(50% - var(--tw) * 0.7067);
+  bottom: calc(var(--quilt-h) + 30px - var(--tw) * 0.2733);
+  width: var(--tw);
+  position: absolute;
+  z-index: 28;
+}
+
+.quilt {
+  z-index: 25;
+  height: var(--quilt-h);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 46px, rgba(42, 23, 14, 0.07) 46px 48px),
+    repeating-linear-gradient(-45deg, transparent 0 46px, rgba(42, 23, 14, 0.07) 46px 48px),
+    var(--quilt, #fff1d8);
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.quiltEdge {
+  display: block;
+  position: absolute;
+  top: -39px;
+  left: 0;
+  width: 100%;
+  height: 40px;
+}
+
+.lineup,
+.lineupTags {
+  position: absolute;
+  inset: 0;
+  list-style: none;
+  z-index: 20;
+}
+
+.lineupTags {
+  z-index: 31;
+  pointer-events: none;
+}
+
+.seat {
+  --h0: calc(var(--w) * var(--seat-k, 1) * 1.25);
+  --h: calc(var(--h0) + var(--rise, 0px));
+  left: var(--x);
+  bottom: calc(var(--quilt-h) - (1 - var(--peek)) * var(--h0));
+  width: calc(var(--w) * var(--seat-k, 1));
+  translate: -50%;
+  rotate: var(--tilt);
+  position: absolute;
+}
+
+.seat:first-child {
+  --tag-x: -22%;
+}
+
+.seat:nth-child(6) {
+  --tag-x: -78%;
+}
+
+@keyframes tp-peek {
+  0% {
+    translate: 0 100%;
+  }
+}
+
+.pupLink {
+  transition: translate 0.6s var(--ease-pounce);
+  transition-delay: calc(var(--i) * 50ms);
+  animation: tp-peek 0.75s var(--ease-pounce) backwards;
+  animation-delay: calc(0.62s + var(--i) * 90ms);
+  border-radius: 999px 999px 0 0;
+  display: block;
+  position: relative;
+}
+
+.ghost {
+  height: var(--h);
+  display: block;
+  position: relative;
+}
+
+.photoFrame {
+  height: var(--h);
+  border: 3px solid var(--color-cocoa);
+  background: var(--color-honey-soft);
+  box-shadow: inset 0 0 0 4px var(--color-milk);
+  transition: translate 0.45s var(--ease-pounce);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.pupLink:is(:hover, :focus-visible) .photoFrame {
+  translate: 0 -12%;
+}
+
+@keyframes tp-pop-up {
+  0% {
+    opacity: 0.6;
+    translate: 0 108%;
+    scale: 0.92;
+  }
+  65% {
+    opacity: 1;
+    scale: 1.04;
+  }
+  to {
+    opacity: 1;
+    translate: 0;
+    scale: 1;
+  }
+}
+
+.pupLink[data-state="duck"] .photoFrame {
+  opacity: 0.6;
+  transition: translate 0.34s var(--ease-snap), scale 0.34s var(--ease-snap), opacity 0.34s ease-in;
+  translate: 0 108%;
+  scale: 0.92;
+}
+
+.pupLink[data-state="pop"] .photoFrame {
+  animation: tp-pop-up 0.58s var(--ease-pounce) both;
+}
+
+.nameTag {
+  translate: var(--tag-x, -50%) 0.4rem;
+  border: 2px solid var(--color-cocoa);
+  background: var(--color-milk);
+  color: var(--color-cocoa);
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.2s, translate 0.35s var(--ease-pounce);
+  border-radius: 999px;
+  padding: 0.1rem 0.7rem;
+  font-size: 0.95rem;
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 50%;
+  box-shadow: 2px 3px rgba(42, 23, 14, 0.2);
+}
+
+.ghost[data-tag="show"] .nameTag {
+  opacity: 1;
+  translate: var(--tag-x, -50%) -12%;
+}
+
+@media (max-width: 639px) {
+  .stage {
+    --tw: clamp(13rem, 60vw, 17rem);
+    min-height: clamp(14rem, 36vh, 19rem);
+  }
+
+  .seat:first-child {
+    --tag-x: -12%;
+    z-index: 1;
+    --x: 8% !important;
+    --w: 17vw !important;
+    --peek: 1.18 !important;
+  }
+
+  .seat:nth-child(2) {
+    --tag-x: -30%;
+    z-index: 2;
+    --x: 21% !important;
+    --w: 17vw !important;
+    --peek: 1.3 !important;
+  }
+
+  .seat:nth-child(3) {
+    --tag-x: -50%;
+    z-index: 3;
+    --x: 33.5% !important;
+    --w: 17vw !important;
+    --peek: 1.12 !important;
+  }
+
+  .seat:nth-child(4) {
+    --tag-x: -50%;
+    z-index: 3;
+    --x: 66.5% !important;
+    --w: 17vw !important;
+    --peek: 1.12 !important;
+  }
+
+  .seat:nth-child(5) {
+    --tag-x: -70%;
+    z-index: 2;
+    --x: 79% !important;
+    --w: 17vw !important;
+    --peek: 1.3 !important;
+  }
+
+  .seat:nth-child(6) {
+    --tag-x: -88%;
+    z-index: 1;
+    --x: 92% !important;
+    --w: 17vw !important;
+    --peek: 1.18 !important;
+  }
+
+  .nameTag {
+    text-overflow: ellipsis;
+    max-width: 46vw;
+    font-size: 0.82rem;
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .seat {
+    --seat-k: 0.8;
+  }
+}

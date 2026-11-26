@@ -1,0 +1,132 @@
+.meet {
+  position: relative;
+}
+
+.pinRange {
+  position: relative;
+}
+
+.stage {
+  padding-top: clamp(4rem, 9vh, 7rem);
+  padding-bottom: clamp(3rem, 7vh, 5rem);
+  position: relative;
+}
+
+.head {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem 2rem;
+  width: 100%;
+  max-width: 110rem;
+  margin-inline: auto;
+  display: flex;
+}
+
+.subtext {
+  margin-top: 0.75rem;
+  max-width: 44ch;
+  color: var(--ink-soft);
+}
+
+.hall {
+  --floor-h: clamp(5rem, 13vh, 8rem);
+  margin-top: clamp(2rem, 5vh, 3.5rem);
+  position: relative;
+}
+
+.track {
+  padding-inline: var(--gutter);
+  grid-template-columns: repeat(auto-fill, minmax(min(10.5rem, 42vw), 1fr));
+  gap: 2.75rem 1.25rem;
+  max-width: 110rem;
+  margin-inline: auto;
+  display: grid;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .track {
+    gap: 3.5rem 2rem;
+  }
+}
+
+.floor {
+  display: none;
+}
+
+.teddy {
+  right: var(--gutter);
+  width: clamp(8rem, 26vw, 11rem);
+  position: absolute;
+  top: clamp(-9.5rem, -20vw, -6rem);
+  z-index: 4;
+}
+
+/* Desktop pinned horizontal hallway */
+.meet[data-pinned="true"] .stage {
+  height: 100vh;
+  padding-top: calc(var(--header-h) + clamp(1rem, 3vh, 2.5rem));
+  flex-direction: column;
+  padding-bottom: 0;
+  display: flex;
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+}
+
+.meet[data-pinned="true"] .hall {
+  flex: 1;
+}
+
+.meet[data-pinned="true"] .track {
+  left: 0;
+  bottom: var(--floor-h);
+  align-items: flex-end;
+  gap: clamp(4.5rem, 6vw, 7rem);
+  width: max-content;
+  max-width: none;
+  padding-inline: 38vw 12vw;
+  display: flex;
+  position: absolute;
+  will-change: transform;
+}
+
+.meet[data-pinned="true"] :global(.tp-door) {
+  width: var(--door-w, clamp(8rem, min(15vw, 24vh), 16rem));
+}
+
+.meet[data-pinned="true"] :global(.tp-door__frame::after) {
+  display: none;
+}
+
+.meet[data-pinned="true"] .floor {
+  height: var(--floor-h);
+  border-top: 3px solid var(--color-cocoa);
+  background:
+    linear-gradient(to bottom, rgba(42, 23, 14, 0.16), transparent 22%),
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 calc(11rem - 2px),
+      rgba(42, 23, 14, 0.12) calc(11rem - 2px) 11rem
+    ) var(--floor-x, 0) 0 / auto,
+    linear-gradient(#e8b06a, #dc9a52);
+  display: block;
+  position: absolute;
+  inset: auto 0 0;
+  box-shadow: 0 -12px 0 -6px #f5d9a8;
+}
+
+.meet[data-pinned="true"] .teddy {
+  top: auto;
+  left: 14vw;
+  right: auto;
+  bottom: calc(var(--floor-h) * 0.42);
+  width: clamp(11rem, min(14vw, 24vh), 14rem);
+}
+
+@media (max-width: 767px) {
+  .teddy {
+    display: none;
+  }
+}
