@@ -1,0 +1,211 @@
+.home {
+  text-align: center;
+  padding-top: clamp(4.5rem, 10vh, 7rem);
+  overflow-x: clip;
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+}
+
+.title {
+  max-width: 15ch;
+  margin-inline: auto;
+}
+
+.lede {
+  max-width: 52ch;
+  color: var(--ink-soft);
+  margin: 1.2rem auto 0;
+  font-size: clamp(1.05rem, 1.3vw, 1.3rem);
+  line-height: 1.55;
+}
+
+.house {
+  width: min(100%, 44rem);
+  height: clamp(21rem, 46vh, 29rem);
+  margin: clamp(2.5rem, 6vh, 4rem) auto 0;
+  position: relative;
+}
+
+.house::before {
+  content: '';
+  border: 3px solid var(--color-cocoa);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 30px, rgba(0, 0, 0, 0.14) 30px 32px),
+    linear-gradient(#5c3622, #4a2a19);
+  border-bottom: 0;
+  border-radius: 1.4rem 1.4rem 0 0;
+  position: absolute;
+  inset: 0 6% 2.2rem;
+}
+
+.house::after {
+  content: '';
+  border: 3px solid var(--color-cocoa);
+  background: #3a2114;
+  border-radius: 0.6rem 0.6rem 0 0;
+  height: 2.4rem;
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.doorway {
+  aspect-ratio: 1 / 1.62;
+  border: 3px solid var(--color-cocoa);
+  width: clamp(8.5rem, 15vw, 11.5rem);
+  box-shadow:
+    0 0 0 7px #b2733f,
+    0 0 0 10px var(--color-cocoa),
+    0 0 60px 18px rgba(255, 205, 120, 0.35);
+  perspective: 1000px;
+  z-index: 1;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  position: absolute;
+  bottom: 2.2rem;
+  left: 50%;
+  translate: -50%;
+}
+
+.inside {
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 70%, #ffe4a8, #e9a95a);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.door {
+  border: 3px solid var(--color-cocoa);
+  background:
+    linear-gradient(
+      90deg,
+      transparent calc(50% - 1.5px),
+      rgba(42, 23, 14, 0.35) calc(50% - 1.5px) calc(50% + 1.5px),
+      transparent calc(50% + 1.5px)
+    ),
+    var(--color-toffee-deep);
+  transform-origin: 0;
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  position: absolute;
+  inset: -3px -3px 0;
+  transition: transform 1.2s cubic-bezier(0.3, 1.25, 0.5, 1) 0.3s;
+  transform: rotateY(0deg);
+}
+
+:global(.tp-home[data-visited="true"]) .door {
+  transform: rotateY(-102deg);
+}
+
+.peep {
+  aspect-ratio: 1;
+  border: 3px solid var(--color-cocoa);
+  background: #ffd98f;
+  border-radius: 50%;
+  width: 34%;
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  translate: -50%;
+}
+
+.knob {
+  aspect-ratio: 1;
+  border: 2.5px solid var(--color-cocoa);
+  background: var(--color-honey);
+  border-radius: 50%;
+  width: 0.9rem;
+  position: absolute;
+  top: 58%;
+  right: 12%;
+}
+
+.lamp {
+  border: 3px solid var(--color-cocoa);
+  background: #ffd27f;
+  border-radius: 0.5rem 0.5rem 1rem 1rem;
+  width: 1.9rem;
+  height: 2.6rem;
+  position: absolute;
+  bottom: calc(2.2rem + clamp(8.5rem, 15vw, 11.5rem));
+  left: calc(50% + clamp(6.5rem, 11vw, 8.5rem));
+  box-shadow: 0 0 46px 22px rgba(255, 205, 110, 0.4);
+}
+
+.plant {
+  aspect-ratio: 1 / 1.5;
+  background:
+    radial-gradient(ellipse 34% 30% at 30% 30%, #5f8f4a 96%, transparent 100%),
+    radial-gradient(ellipse 34% 30% at 70% 26%, #6fa356 96%, transparent 100%),
+    radial-gradient(ellipse 30% 34% at 50% 14%, #7bb060 96%, transparent 100%),
+    linear-gradient(transparent 52%, var(--color-toffee) 52%);
+  clip-path: polygon(0 0, 100% 0, 100% 52%, 88% 100%, 12% 100%, 0 52%);
+  width: clamp(3.4rem, 6vw, 4.6rem);
+  position: absolute;
+  bottom: 2.2rem;
+}
+
+.plantLeft {
+  left: calc(50% - clamp(9.5rem, 16vw, 12.5rem));
+}
+
+.plantRight {
+  right: calc(50% - clamp(9.5rem, 16vw, 12.5rem));
+}
+
+.mat {
+  z-index: 1;
+  border: 3px solid var(--color-cocoa);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-honey) 0 0.6rem,
+    #e7a957 0.6rem 1.2rem
+  );
+  width: clamp(10rem, 16vw, 13rem);
+  height: 1.9rem;
+  color: var(--color-cocoa);
+  border-radius: 0.45rem;
+  font-size: 0.95rem;
+  line-height: 1.55rem;
+  position: absolute;
+  bottom: 0.25rem;
+  left: 50%;
+  translate: -50%;
+}
+
+.teddyWrap {
+  z-index: 2;
+  width: clamp(8.5rem, 13vw, 11.5rem);
+  position: absolute;
+  bottom: 0.4rem;
+  left: calc(50% - clamp(15rem, 24vw, 19rem));
+}
+
+.actions {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding-block: clamp(2rem, 4vh, 2.75rem) clamp(5rem, 11vh, 8rem);
+  display: flex;
+}
+
+@media (max-width: 639px) {
+  .teddyWrap {
+    width: 7.25rem;
+    left: 0;
+  }
+
+  .plantLeft {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door {
+    transform: rotateY(-102deg);
+    transition: none;
+  }
+}
