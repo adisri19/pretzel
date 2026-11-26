@@ -1,0 +1,476 @@
+.page {
+  overflow-x: clip;
+}
+
+.sketchbook {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(42, 23, 14, 0.09) 1px, transparent 1.6px) 0 0 / 26px 26px,
+    linear-gradient(180deg, #fff8ec, var(--color-milk) 60%);
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: clamp(4.5rem, 9vw, 6.5rem);
+}
+
+.inner {
+  max-width: 110rem;
+  margin-inline: auto;
+}
+
+.head {
+  align-items: end;
+  gap: 2rem 3rem;
+  display: grid;
+}
+
+@media (min-width: 768px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.title {
+  padding-bottom: 0.18em;
+  display: inline-block;
+  position: relative;
+  margin-top: 0.35rem;
+}
+
+.underline {
+  width: 100%;
+  height: 0.24em;
+  position: absolute;
+  bottom: -0.05em;
+  left: 0;
+  overflow: visible;
+}
+
+.underline path {
+  fill: none;
+  stroke: var(--color-toffee);
+  stroke-width: 7px;
+  stroke-linecap: round;
+}
+
+.lede {
+  margin-top: 1.5rem;
+  max-width: 46ch;
+  color: var(--color-cocoa-soft);
+}
+
+.selfPortrait {
+  aspect-ratio: 1;
+  border: 3px solid var(--color-cocoa);
+  background: #fcebc8;
+  border-radius: 52% 48% 50% 50% / 50% 52% 48% 50%;
+  justify-self: end;
+  width: clamp(9rem, 26vw, 13rem);
+  padding: 1.4rem 1.2rem 0.6rem;
+  position: relative;
+}
+
+.selfPortrait::after {
+  content: '';
+  pointer-events: none;
+  border: 2px solid rgba(42, 23, 14, 0.45);
+  border-radius: 48% 52% 47% 53% / 53% 47%;
+  position: absolute;
+  inset: -7px -4px -5px -6px;
+  rotate: -6deg;
+}
+
+.selfCaption {
+  white-space: nowrap;
+  color: var(--color-cocoa-soft);
+  position: absolute;
+  bottom: -2rem;
+  left: 50%;
+  translate: -50%;
+}
+
+/* Taped Sketchpad Filters */
+.sketchpad {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  border: 3px solid var(--color-cocoa);
+  background: var(--color-milk);
+  border-radius: 1.2rem 1.6rem 1.3rem 1.5rem;
+  padding: clamp(1.1rem, 2.6vw, 1.6rem) clamp(1.1rem, 2.6vw, 1.75rem);
+  position: relative;
+  rotate: -0.35deg;
+  box-shadow: 5px 7px rgba(42, 23, 14, 0.12);
+  display: grid;
+  gap: 1rem;
+}
+
+.sketchpad::before {
+  content: '';
+  background: #f8dbae;
+  width: 5.5rem;
+  height: 1.5rem;
+  position: absolute;
+  top: -0.85rem;
+  left: 2.2rem;
+  opacity: 0.85;
+  rotate: -4deg;
+  box-shadow: 0 1px 2px rgba(42, 23, 14, 0.15);
+}
+
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+}
+
+.filterLabel {
+  color: var(--color-toffee-ink);
+  min-width: 3.5rem;
+  font-size: 1.05rem;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chipBtn {
+  border: 2px solid var(--color-cocoa);
+  background: var(--color-milk);
+  min-height: 2.5rem;
+  transition: background-color 0.25s, color 0.25s, rotate 0.35s var(--ease-pounce),
+    translate 0.35s var(--ease-pounce), box-shadow 0.25s;
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 650;
+  box-shadow: 2px 3px rgba(42, 23, 14, 0.14);
+}
+
+.chipBtn:hover {
+  background: var(--color-honey-soft);
+  translate: 0 -1px;
+}
+
+.chipBtn[aria-pressed="true"] {
+  background: var(--color-cocoa);
+  color: var(--color-milk);
+  rotate: -2deg;
+  box-shadow: 1px 2px rgba(42, 23, 14, 0.25);
+}
+
+.filterBottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1.5px dashed rgba(42, 23, 14, 0.16);
+}
+
+.countLabel {
+  color: var(--color-cocoa-soft);
+}
+
+.emptyState {
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.emptyText {
+  max-width: 48ch;
+  margin: 0.9rem auto 0;
+  color: var(--color-cocoa-soft);
+}
+
+.emptyActions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+/* Staggered Sketch Portraits */
+.sketches {
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  grid-template-columns: repeat(auto-fill, minmax(min(14.5rem, 40vw), 1fr));
+  gap: 3.25rem clamp(1.1rem, 3vw, 2.5rem);
+  padding-inline: 0.4rem;
+  display: grid;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .sketches > li:nth-child(2n) {
+    translate: 0 2.4rem;
+  }
+
+  .sketches {
+    padding-bottom: 2.4rem;
+  }
+}
+
+.sketch {
+  text-align: center;
+  border-radius: 1rem;
+  text-decoration: none;
+  display: block;
+  position: relative;
+}
+
+.sketch[data-armed] {
+  opacity: 1 !important;
+  translate: none !important;
+}
+
+.sketch[data-armed]:not([data-revealed]) .inkLine {
+  stroke-dashoffset: 1px;
+}
+
+.sketch[data-armed]:not([data-revealed]) .photo {
+  clip-path: circle(0% at 50% 55%);
+}
+
+.sketch[data-armed]:not([data-revealed]) .sticker {
+  opacity: 0;
+  scale: 0;
+}
+
+.sketch[data-armed]:not([data-revealed]) .wash {
+  opacity: 0;
+  scale: 0.85;
+}
+
+.frame {
+  aspect-ratio: 1;
+  rotate: var(--tilt, 0deg);
+  transition: rotate 0.6s var(--ease-pounce), scale 0.35s var(--ease-pounce);
+  display: block;
+  position: relative;
+}
+
+.wash {
+  width: 100%;
+  height: 100%;
+  fill: var(--wash, #f2be6b);
+  opacity: 0.55;
+  transition: opacity 0.6s ease, scale 0.8s var(--ease-silk);
+  position: absolute;
+  inset: 0;
+}
+
+.photo {
+  background: var(--color-honey-soft);
+  clip-path: circle(75%);
+  transition: clip-path 0.85s var(--ease-silk) calc(var(--d, 0ms) + 0.12s);
+  display: block;
+  position: absolute;
+  inset: 4.5%;
+  overflow: hidden;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+.photo img {
+  transition: scale 0.45s var(--ease-silk);
+}
+
+.ink {
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.inkLine {
+  fill: none;
+  stroke: var(--color-cocoa);
+  stroke-width: 1.9px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.95s var(--ease-silk) var(--d, 0ms), stroke 0.3s;
+}
+
+.inkRetrace {
+  stroke-width: 1.2px;
+  opacity: 0.55;
+  transition-delay: calc(var(--d, 0ms) + 0.22s), 0s;
+}
+
+.sticker {
+  z-index: 2;
+  border: 2px solid var(--color-cocoa);
+  background: var(--color-milk);
+  color: var(--color-cocoa);
+  transition: scale 0.45s var(--ease-pounce) calc(var(--d, 0ms) + 0.5s),
+    opacity 0.3s calc(var(--d, 0ms) + 0.5s);
+  border-radius: 999px;
+  padding: 0.05rem 0.7rem 0.15rem;
+  font-size: 0.9rem;
+  position: absolute;
+  top: 8%;
+  right: -0.2rem;
+  rotate: 8deg;
+  box-shadow: 2px 3px rgba(42, 23, 14, 0.2);
+}
+
+.stickerHome {
+  border-color: var(--color-toffee-deep);
+  color: var(--color-toffee-deep);
+  white-space: nowrap;
+  font-size: 0.78rem;
+  inset: auto auto -0.4rem 50%;
+  translate: -50%;
+  rotate: -6deg;
+}
+
+.videoBadge {
+  z-index: 2;
+  color: var(--color-milk);
+  background: rgba(42, 23, 14, 0.82);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  position: absolute;
+  bottom: 9%;
+  left: 9%;
+}
+
+.name {
+  margin-top: 1rem;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  line-height: 1.02;
+  transition: color 0.25s;
+  display: block;
+  color: var(--color-cocoa);
+}
+
+.meta {
+  color: var(--color-cocoa-soft);
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: block;
+}
+
+.sketch:is(:hover, :focus-visible) .frame {
+  rotate: calc(var(--tilt, 0deg) * -1);
+}
+
+.sketch:is(:hover, :focus-visible) .photo img {
+  scale: 1.06;
+}
+
+.sketch:is(:hover, :focus-visible) .inkLine {
+  stroke: var(--color-toffee-deep);
+}
+
+.sketch:is(:hover, :focus-visible) .name {
+  color: var(--color-toffee-deep);
+}
+
+.doodle {
+  transform-box: fill-box;
+  transform-origin: 50%;
+}
+
+@keyframes tp-doodle-hop {
+  40% {
+    rotate: 12deg;
+    scale: 1.35;
+  }
+}
+
+.sketch:is(:hover, :focus-visible) .doodle {
+  animation: tp-doodle-hop 0.5s var(--ease-pounce);
+}
+
+.sketchSmall .name {
+  margin-top: 0.7rem;
+  font-size: 1.15rem;
+}
+
+/* Already gone home bottom strip */
+.goneStrip {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(42, 23, 14, 0.08) 1px, transparent 1.6px) 0 0 / 26px 26px,
+    var(--color-honey-soft);
+  padding-block: clamp(4rem, 9vh, 6rem);
+}
+
+.goneInner {
+  max-width: 110rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+
+@media (min-width: 768px) {
+  .goneInner {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .goneHead {
+    width: 34%;
+    flex: none;
+  }
+}
+
+.goneSub {
+  margin-top: 0.75rem;
+  color: var(--color-cocoa-soft);
+}
+
+.goneBtn {
+  margin-top: 1.5rem;
+}
+
+.goneRow {
+  flex: 1;
+  grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr));
+  gap: 2rem 1.5rem;
+  display: grid;
+  list-style: none;
+}
+
+.gonePhoto {
+  filter: saturate(0.75) sepia(0.12);
+}
+
+@media (max-width: 767px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 1rem;
+  }
+
+  .words {
+    display: contents;
+  }
+
+  .words > * {
+    grid-column: 1 / -1;
+  }
+
+  .words > .lede {
+    text-align: left;
+    grid-column: 1;
+    font-size: 1.0625rem;
+  }
+
+  .selfPortrait {
+    grid-column: 2;
+    width: clamp(7.5rem, 34vw, 9.5rem);
+    margin-top: 1.5rem;
+  }
+}

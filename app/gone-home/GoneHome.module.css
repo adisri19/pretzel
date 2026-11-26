@@ -1,0 +1,271 @@
+.page {
+  background: linear-gradient(180deg, #fff1d8, #fbe3b4 36%, #fffdf8 100%);
+}
+
+.section {
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+  padding-bottom: clamp(4.5rem, 9vw, 7rem);
+}
+
+.inner {
+  max-width: 110rem;
+  margin-inline: auto;
+}
+
+.boothHead {
+  align-items: end;
+  gap: 2.5rem;
+  display: grid;
+}
+
+@media (min-width: 768px) {
+  .boothHead {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}
+
+.title {
+  display: inline-block;
+  position: relative;
+  padding-bottom: 0.16em;
+}
+
+.underline {
+  position: absolute;
+  bottom: -0.05em;
+  left: 0;
+  width: 100%;
+  height: 0.22em;
+  overflow: visible;
+}
+
+.underline path {
+  fill: none;
+  stroke: var(--color-toffee);
+  stroke-width: 7px;
+  stroke-linecap: round;
+}
+
+.lede {
+  margin-top: 1.4rem;
+  max-width: 44ch;
+  color: var(--color-cocoa-soft);
+}
+
+.cta {
+  margin-top: 1.6rem;
+}
+
+.booth {
+  --bw: clamp(11rem, 30vw, 15rem);
+  width: var(--bw);
+  justify-self: end;
+  position: relative;
+}
+
+.boothTeddy {
+  z-index: 1;
+  width: 100%;
+  position: relative;
+}
+
+.counter {
+  z-index: 2;
+  height: calc(var(--bw) * 0.42);
+  margin-top: calc(var(--bw) * -0.272);
+  border: 3px solid var(--color-cocoa);
+  background:
+    linear-gradient(var(--color-cocoa), var(--color-cocoa)) 0 2.05rem / 100% 3px no-repeat,
+    repeating-linear-gradient(
+      90deg,
+      var(--color-toffee) 0 1.3rem,
+      var(--color-milk) 1.3rem 2.6rem
+    ) 0 0 / 100% 2.05rem no-repeat,
+    linear-gradient(#fff1d8, #fbe3b4);
+  border-radius: 0.9rem 0.9rem 0.4rem 0.4rem;
+  place-items: center;
+  padding-top: 2rem;
+  display: grid;
+  position: relative;
+  box-shadow: 6px 8px rgba(42, 23, 14, 0.14);
+}
+
+.counter span {
+  color: var(--color-toffee-ink);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+}
+
+/* Boarding pass tickets grid */
+.tickets {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 2.25rem 1.75rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  display: grid;
+  list-style: none;
+}
+
+.ticket {
+  rotate: var(--tilt, 0deg);
+  transition: rotate 0.45s var(--ease-pounce);
+}
+
+.ticket:hover {
+  rotate: 0deg;
+}
+
+.ticketLink {
+  filter: drop-shadow(5px 7px rgba(42, 23, 14, 0.16));
+  min-height: 9.5rem;
+  transition: translate 0.45s var(--ease-pounce), filter 0.45s var(--ease-silk);
+  border-radius: 1rem;
+  display: flex;
+  position: relative;
+  text-decoration: none;
+}
+
+.ticketLink:hover {
+  filter: drop-shadow(8px 12px rgba(42, 23, 14, 0.18));
+  translate: 0 -4px;
+}
+
+.ticketMain,
+.ticketStub {
+  border: 3px solid var(--color-cocoa);
+  background: #fff8ea;
+  position: relative;
+}
+
+.ticketMain {
+  border-right: 0;
+  border-radius: 1rem 0 0 1rem;
+  flex: 1;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 0.95rem 1rem 0.95rem 0.95rem;
+  display: flex;
+  -webkit-mask:
+    radial-gradient(circle at 100% 0, transparent 0.62rem, #000 0.66rem) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 0.62rem, #000 0.66rem) 100% 100% / 51% 51% no-repeat,
+    linear-gradient(#000, #000) 0 / 50% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 100% 0, transparent 0.62rem, #000 0.66rem) 100% 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, transparent 0.62rem, #000 0.66rem) 100% 100% / 51% 51% no-repeat,
+    linear-gradient(#000, #000) 0 / 50% 100% no-repeat;
+}
+
+.ticketPhoto {
+  aspect-ratio: 1;
+  border: 3px solid var(--color-cocoa);
+  background: var(--color-honey-soft);
+  border-radius: 50%;
+  flex: none;
+  width: clamp(5.4rem, 22vw, 6.6rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.ticketBody {
+  gap: 0.1rem;
+  min-width: 0;
+  display: grid;
+}
+
+.ticketKicker {
+  color: var(--color-toffee-ink);
+  font-size: 0.9rem;
+}
+
+.ticketName {
+  text-overflow: ellipsis;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  line-height: 1.05;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--color-cocoa);
+}
+
+.ticketMeta {
+  color: var(--color-cocoa-soft);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.ticketRoute {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-cocoa);
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: flex;
+}
+
+.ticketRoute svg {
+  fill: none;
+  width: 2.6rem;
+  stroke: var(--color-toffee-deep);
+  stroke-width: 2.4px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 3 4;
+}
+
+.ticketRoute svg path + path {
+  stroke-dasharray: none;
+}
+
+.ticketStub {
+  background: var(--color-honey);
+  transform-origin: 0 0;
+  width: 3.4rem;
+  transition: rotate 0.5s var(--ease-pounce);
+  border-left: 3px dashed rgba(42, 23, 14, 0.55);
+  border-radius: 0 1rem 1rem 0;
+  flex: none;
+  place-items: center;
+  display: grid;
+  -webkit-mask:
+    radial-gradient(circle at 0 0, transparent 0.62rem, #000 0.66rem) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent 0.62rem, #000 0.66rem) 0 100% / 51% 51% no-repeat,
+    linear-gradient(#000, #000) 100% / 50% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 0, transparent 0.62rem, #000 0.66rem) 0 0 / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, transparent 0.62rem, #000 0.66rem) 0 100% / 51% 51% no-repeat,
+    linear-gradient(#000, #000) 100% / 50% 100% no-repeat;
+}
+
+.ticketStub span {
+  writing-mode: vertical-rl;
+  letter-spacing: 0.06em;
+  color: var(--color-cocoa);
+  font-size: 1rem;
+  rotate: 180deg;
+}
+
+.ticketLink:hover .ticketStub {
+  rotate: 7deg;
+}
+
+.ticket[data-armed] {
+  opacity: 1 !important;
+  translate: none !important;
+}
+
+.ticket[data-armed]:not([data-revealed]) .ticketLink {
+  clip-path: inset(0 0 100%);
+  translate: 0 -0.9rem;
+}
+
+.ticket[data-armed] .ticketLink {
+  transition:
+    clip-path 0.7s var(--ease-silk) calc(var(--i, 0) * 80ms),
+    translate 0.7s var(--ease-silk) calc(var(--i, 0) * 80ms),
+    filter 0.45s var(--ease-silk);
+}
+
+.ticket[data-revealed] .ticketLink {
+  clip-path: inset(-2rem);
+}
