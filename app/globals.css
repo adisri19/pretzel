@@ -1,0 +1,631 @@
+/* ==========================================================================
+   TeddyPups U.A.E. — Exact Design System, Tokens, Keyframes & Shared Styles
+   Zero Tailwind CSS. Plain CSS + CSS custom properties only.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ── Exact live site color palette ── */
+  --color-toffee: #c2622b;
+  --color-toffee-deep: #a24a1a;
+  --color-toffee-ink: #8e3f15;
+  --color-honey: #f2be6b;
+  --color-honey-soft: #fbe3b4;
+  --color-cocoa: #2a170e;
+  --color-cocoa-soft: #5a3a28;
+  --color-milk: #fffdf8;
+  --color-sky: #bfddf5;
+  --color-sky-deep: #2f6e9e;
+  --color-blush: #f9cdbf;
+
+  /* ── Semantic aliases ── */
+  --milk: #fffdf8;
+  --honey: #fff1d8;
+  --butter: #fbe3b4;
+  --toffee: #c2622b;
+  --caramel: #f2be6b;
+  --cocoa: #2a170e;
+  --choc: #5a3a28;
+  --rust: #a24a1a;
+  --sienna: #b8644a;
+  --bronze: #d4893f;
+  --walnut: #7a4a2e;
+  --maplewood: #c2622b;
+  --forest: #1f6b45;
+
+  /* ── Text ── */
+  --ink: var(--color-cocoa);
+  --ink-soft: rgba(42, 23, 14, 0.7);
+  --ink-light: rgba(42, 23, 14, 0.45);
+
+  /* ── Washi tape palette ── */
+  --tape-gold: #f6d79a;
+  --tape-blush: #f9cdbf;
+  --tape-blue: #cfe5f6;
+  --tape-cream: #e9dcc4;
+
+  /* ── Fonts ── */
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-hand: var(--font-shantell), ui-rounded, 'Comic Sans MS', cursive;
+  --font-plush: var(--font-display);
+  --font-scrawl: var(--font-hand);
+  --font-body: var(--font-sans);
+
+  /* ── Layout & Motion ── */
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --header-h: 4.75rem;
+  --bar-h: 0px;
+  --radius-pill: 9999px;
+  --ease-pounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.7, 0, 0.2, 1);
+
+  accent-color: var(--color-toffee-deep);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-h: 4rem;
+    --bar-h: calc(4rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* ── Reset ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border: 0 solid;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scrollbar-gutter: stable;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-milk);
+  color: var(--color-cocoa);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-honey);
+  color: var(--color-cocoa);
+}
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-toffee-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ── Custom Paw Cursors ── */
+@media (pointer: fine) {
+  body {
+    cursor: url(/cursor/paw.svg) 9 6, auto;
+  }
+
+  :is(a, button, summary, label[for], [role='button'], [role='tab'], select, input[type='checkbox'], input[type='radio'], input[type='submit']) {
+    cursor: url(/cursor/paw-press.svg) 9 6, pointer;
+  }
+
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']), textarea) {
+    cursor: text;
+  }
+}
+
+/* ── Accessibility helpers ── */
+.sr-only {
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border-width: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  position: absolute;
+  overflow: hidden;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  background: var(--color-cocoa);
+  color: var(--color-milk);
+  font-weight: 650;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(42, 23, 14, 0.25);
+  transition: top 0.2s var(--ease-snap);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ── Main container ── */
+.site-main {
+  position: relative;
+  min-height: 70vh;
+}
+
+.site-main:focus {
+  outline: none;
+}
+
+/* ── Typography Scale ── */
+.gutter {
+  padding-inline: var(--gutter);
+}
+
+.font-plush {
+  text-wrap: balance;
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 144;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  line-height: 0.92;
+}
+
+.font-plush-text {
+  font-family: var(--font-display);
+  font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 36;
+  font-weight: 700;
+}
+
+.font-scrawl {
+  font-family: var(--font-hand);
+  font-variation-settings: 'INFM' 60, 'BNCE' 30;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+.text-giant {
+  font-size: clamp(3.1rem, 9.4vw, 9.75rem);
+}
+
+.text-huge {
+  font-size: clamp(2.6rem, 6.4vw, 6.25rem);
+}
+
+.text-big {
+  font-size: clamp(2rem, 4.2vw, 4rem);
+}
+
+.text-lede {
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  line-height: 1.5;
+}
+
+/* ── Buttons & Links ── */
+.btn {
+  min-height: 3.25rem;
+  border-radius: 999px;
+  justify-content: center;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  line-height: 1.1;
+  text-decoration: none;
+  display: inline-flex;
+  transition: transform 0.35s var(--ease-pounce), background-color 0.25s ease,
+    box-shadow 0.35s var(--ease-silk), color 0.25s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-primary {
+  background: var(--color-toffee-deep);
+  color: var(--color-milk);
+  box-shadow: 0 0.5rem 0 -0.15rem var(--color-cocoa);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0.7rem 0 -0.15rem var(--color-cocoa);
+  transform: translateY(-2px) rotate(-1deg);
+}
+
+.btn-ghost {
+  color: var(--color-cocoa);
+  border: 2px solid var(--color-cocoa);
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  background: var(--color-cocoa);
+  color: var(--color-milk);
+}
+
+.btn-whatsapp {
+  background: #1f7a4d;
+  color: #ffffff;
+  box-shadow: 0 0.5rem 0 -0.15rem var(--color-cocoa);
+}
+
+.btn-whatsapp:hover {
+  box-shadow: 0 0.7rem 0 -0.15rem var(--color-cocoa);
+  transform: translateY(-2px) rotate(1deg);
+}
+
+.link-ink {
+  color: var(--color-toffee-ink);
+  text-underline-offset: 0.2em;
+  text-decoration: underline rgba(194, 98, 43, 0.55);
+  text-decoration-thickness: 2px;
+}
+
+.link-ink:hover {
+  text-decoration-color: currentColor;
+}
+
+.chip {
+  background: var(--color-honey-soft);
+  border-radius: 999px;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  display: inline-flex;
+}
+
+/* ── Scenes & Tone overrides ── */
+.tp-scene {
+  background: linear-gradient(to bottom, var(--sky-top), var(--sky-bottom));
+  color: var(--ink);
+  position: relative;
+}
+
+.tp-scene[data-tone='dark'] {
+  --ink: var(--color-milk);
+  --ink-soft: rgba(255, 253, 248, 0.78);
+  color: var(--ink);
+}
+
+.tp-scene[data-tone='dark'] .btn-ghost {
+  border-color: var(--color-milk);
+  color: var(--color-milk);
+}
+
+.tp-scene[data-tone='dark'] .btn-ghost:hover {
+  background: var(--color-milk);
+  color: var(--color-cocoa);
+}
+
+/* ── Shared Handmade Surfaces ── */
+.tp-page {
+  padding-top: var(--header-h);
+}
+
+.tp-board {
+  border: 3px solid var(--color-cocoa);
+  background: var(--color-milk);
+  color: var(--color-cocoa);
+  border-radius: 1.6rem;
+  padding: clamp(1.1rem, 2.6vw, 1.75rem);
+  position: relative;
+  box-shadow: 6px 8px rgba(42, 23, 14, 0.14);
+}
+
+.tp-board::before {
+  content: '';
+  pointer-events: none;
+  border: 1.5px dashed rgba(42, 23, 14, 0.22);
+  border-radius: 1.2rem;
+  position: absolute;
+  inset: 7px;
+}
+
+.tp-paper {
+  border: 3px solid var(--color-cocoa);
+  color: var(--color-cocoa);
+  background:
+    radial-gradient(circle at 0 0, transparent 0 17px, rgba(194, 98, 43, 0.08) 17px 18.5px, transparent 18.5px) 0 0 / 36px 36px,
+    radial-gradient(circle at 18px 18px, transparent 0 17px, rgba(194, 98, 43, 0.06) 17px 18.5px, transparent 18.5px) 0 0 / 36px 36px,
+    #fff8ea;
+  border-radius: 1.4rem;
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  position: relative;
+}
+
+.tp-page-head {
+  align-items: end;
+  gap: 1.5rem 2.5rem;
+  display: grid;
+}
+
+.tp-page-head__teddy {
+  justify-self: end;
+  width: clamp(8.5rem, 30vw, 11rem);
+  margin-bottom: -0.4rem;
+}
+
+@media (min-width: 768px) {
+  .tp-page-head {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .tp-page-head__teddy {
+    width: clamp(10rem, 15vw, 14rem);
+  }
+}
+
+.tp-letter {
+  border: 3px solid var(--color-cocoa);
+  background: var(--color-milk);
+  color: var(--color-cocoa);
+  border-radius: 1.6rem;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  position: relative;
+  box-shadow: 8px 10px rgba(42, 23, 14, 0.16);
+}
+
+.tp-letter__stamp {
+  aspect-ratio: 1;
+  border: 3px dashed var(--color-toffee-deep);
+  background: var(--color-honey-soft);
+  width: 4.75rem;
+  color: var(--color-toffee-deep);
+  border-radius: 0.5rem;
+  place-items: center;
+  display: grid;
+  position: absolute;
+  top: -1.25rem;
+  right: 2rem;
+  rotate: 6deg;
+}
+
+.tp-chapter {
+  color: var(--color-toffee-ink);
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 1.15rem;
+  display: flex;
+}
+
+.tp-chapter__n {
+  aspect-ratio: 1;
+  border: 2.5px solid;
+  border-radius: 52% 46% 50% 48%;
+  flex: none;
+  place-items: center;
+  width: 2.3rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  display: grid;
+  rotate: -6deg;
+}
+
+/* ── Shared Polaroid & Tape ── */
+.tp-polaroid {
+  rotate: var(--tilt, 0deg);
+  transition: rotate 0.5s var(--ease-pounce), translate 0.5s var(--ease-pounce), box-shadow 0.4s var(--ease-silk);
+  background: #fffefb;
+  border-radius: 0.2rem;
+  padding: 0.6rem 0.6rem 0;
+  display: block;
+  position: relative;
+  box-shadow: 0 1px 1px rgba(42, 23, 14, 0.12), 0 10px 20px -8px rgba(42, 23, 14, 0.36);
+}
+
+.tp-polaroid__photo {
+  background: #e8dfd3;
+  border-radius: 1px;
+  display: block;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(42, 23, 14, 0.08);
+}
+
+.tp-polaroid__photo img {
+  display: block;
+}
+
+.tp-polaroid__caption {
+  min-height: 2.6rem;
+  color: var(--color-cocoa-soft);
+  text-align: center;
+  overflow-wrap: anywhere;
+  padding: 0.55rem 0.2rem 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  display: block;
+}
+
+.tp-tape {
+  z-index: 2;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.14) 3px 5px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.28), transparent 30%, rgba(255, 255, 255, 0.18) 70%, transparent),
+    var(--tape, #f6d79a);
+  width: clamp(4rem, 34%, 6.2rem);
+  height: 1.35rem;
+  position: absolute;
+  opacity: 0.88;
+  clip-path: polygon(0 10%, 3% 0, 50% 4%, 97% 0, 100% 14%, 98% 40%, 100% 66%, 97% 100%, 50% 96%, 3% 100%, 0 86%, 2% 52%);
+  pointer-events: none;
+  transition: scale 0.35s var(--ease-pounce), opacity 0.3s;
+}
+
+.tp-tape--center {
+  top: -0.7rem;
+  left: 50%;
+  translate: -50%;
+  rotate: -3deg;
+}
+
+.tp-tape--left {
+  top: -0.55rem;
+  left: 10%;
+  rotate: -9deg;
+}
+
+.tp-tape--right {
+  top: -0.55rem;
+  right: 10%;
+  rotate: 8deg;
+}
+
+.tp-tape--tl,
+.tp-tape--tr {
+  width: clamp(3.2rem, 26%, 4.6rem);
+  top: 0.05rem;
+}
+
+.tp-tape--tl {
+  left: -1rem;
+  rotate: -40deg;
+}
+
+.tp-tape--tr {
+  right: -1rem;
+  rotate: 40deg;
+}
+
+/* ── Shared Twinkling Stars ── */
+@keyframes tp-twinkle {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.84) rotate(-6deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1) rotate(6deg);
+  }
+}
+
+.tp-twinkle {
+  position: absolute;
+  color: var(--color-honey);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tp-twinkle {
+    animation: tp-twinkle 3.8s ease-in-out var(--delay, 0s) infinite;
+  }
+}
+
+@keyframes tp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ── Mobile Bottom Sticky Bar ── */
+.mobile-wa-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 40;
+  border-top: 2px solid var(--color-cocoa);
+  background: var(--color-milk);
+  padding: 0.625rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+}
+
+.mobile-wa-bar__inner {
+  max-width: 28rem;
+  margin-inline: auto;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.mobile-wa-bar__wa {
+  flex: 1;
+  min-height: 3rem;
+  box-shadow: none;
+}
+
+.mobile-wa-bar__call {
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+}
+
+@media (min-width: 768px) {
+  .mobile-wa-bar {
+    display: none;
+  }
+}
+
+/* ── Dialog Modal Scroll Lock & Top-Layer Safety ── */
+/* Per dialog guidance: never set unconditional display on dialog; scope to [open] */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* ── Scroll Reveal ── */
+[data-reveal] {
+  transition: opacity 0.65s var(--ease-silk), translate 0.7s var(--ease-silk),
+    scale 0.65s var(--ease-pounce);
+}
+
+[data-reveal][data-armed]:not([data-revealed]) {
+  opacity: 0;
+  translate: 0 18px;
+}
+
+[data-reveal][data-revealed] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal][data-armed]:not([data-revealed]) {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
