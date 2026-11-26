@@ -1,0 +1,308 @@
+.paths {
+  padding-block: clamp(4.5rem, 11vh, 8rem) clamp(3rem, 8vh, 6rem);
+}
+
+.inner {
+  max-width: 110rem;
+  margin-inline: auto;
+}
+
+.title {
+  text-align: center;
+  max-width: 13ch;
+  margin-inline: auto;
+}
+
+.fork {
+  gap: 2.5rem;
+  margin-top: clamp(2.5rem, 6vh, 4.5rem);
+  display: grid;
+  position: relative;
+}
+
+.way {
+  flex-direction: column;
+  align-items: flex-start;
+  display: flex;
+}
+
+.wayLeft {
+  order: 1;
+}
+
+.forkTeddy {
+  order: 2;
+  justify-self: center;
+  width: clamp(9rem, 40vw, 12rem);
+}
+
+.wayRight {
+  order: 3;
+}
+
+.post {
+  display: none;
+}
+
+.sign {
+  --wood: linear-gradient(#e4a85b, #d38f45);
+  border: 3px solid var(--color-cocoa);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 9px, rgba(42, 23, 14, 0.09) 9px 10px),
+    var(--wood);
+  height: 4.2rem;
+  color: var(--color-cocoa);
+  white-space: nowrap;
+  isolation: isolate;
+  align-items: center;
+  padding: 0 1.4rem;
+  font-size: clamp(1.5rem, 2.4vw, 2.35rem);
+  line-height: 1;
+  display: inline-flex;
+  position: relative;
+  box-shadow: 0 7px 0 -3px rgba(42, 23, 14, 0.25);
+}
+
+.sign::after {
+  content: '';
+  z-index: -1;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 9px, rgba(42, 23, 14, 0.09) 9px 10px),
+    var(--wood);
+  border: 3px solid var(--color-cocoa);
+  width: 2.95rem;
+  height: 2.95rem;
+  position: absolute;
+  top: 50%;
+}
+
+.signLeft {
+  border-left: 0;
+  padding-left: 0.6rem;
+  margin-left: 1.5rem;
+  rotate: -2deg;
+}
+
+.signLeft::after {
+  border-top: 0;
+  border-right: 0;
+  left: -1.47rem;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+
+.signRight {
+  border-right: 0;
+  padding-right: 0.6rem;
+  rotate: 1.5deg;
+}
+
+.signRight::after {
+  border-bottom: 0;
+  border-left: 0;
+  right: -1.47rem;
+  translate: 0 -50%;
+  rotate: 45deg;
+}
+
+.wayScene {
+  width: 100%;
+  height: clamp(13rem, 22vw, 19rem);
+  margin-top: 1.75rem;
+  position: relative;
+}
+
+.skyline {
+  width: 100%;
+  color: rgba(42, 23, 14, 0.3);
+  position: absolute;
+  inset: auto 0 0;
+}
+
+.window {
+  text-align: center;
+  width: clamp(8.5rem, 13vw, 12rem);
+  position: absolute;
+  bottom: 0;
+  left: 32%;
+  translate: -50%;
+}
+
+.window::before {
+  content: '';
+  z-index: 1;
+  border: 3px solid var(--color-cocoa);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-toffee) 0 1.05rem,
+    var(--color-milk) 1.05rem 2.1rem
+  );
+  border-radius: 0.5rem 0.5rem 0.3rem 0.3rem;
+  height: 1.6rem;
+  margin: 0 -0.8rem -0.2rem;
+  display: block;
+  position: relative;
+}
+
+.windowGlass {
+  aspect-ratio: 4 / 4.6;
+  border: 3px solid var(--color-cocoa);
+  background: var(--color-honey-soft);
+  box-shadow: inset 0 0 0 5px var(--color-milk);
+  border-top: 0;
+  border-radius: 0 0 0.6rem 0.6rem;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+.windowCaption {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  color: var(--color-cocoa);
+}
+
+.wayText {
+  max-width: 40ch;
+  color: var(--ink-soft);
+  margin-top: 1.5rem;
+}
+
+.wayCta {
+  margin-top: 1.25rem;
+}
+
+.flight {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.flight svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+.flightRoute {
+  fill: none;
+  stroke: var(--color-toffee-deep);
+  stroke-width: 3px;
+  stroke-dasharray: 3 11;
+  stroke-linecap: round;
+}
+
+.flightDot {
+  fill: var(--color-toffee-deep);
+}
+
+.flightLabel {
+  fill: var(--ink-soft);
+  font-size: 19px;
+}
+
+.flightBody {
+  fill: var(--color-milk);
+  stroke: var(--color-cocoa);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.flightWing {
+  fill: var(--color-toffee);
+  stroke: var(--color-cocoa);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.flightWingFar {
+  fill: var(--color-toffee-deep);
+}
+
+.flightLine {
+  fill: none;
+  stroke: var(--color-cocoa);
+  stroke-width: 3.5px;
+  stroke-linecap: round;
+}
+
+.flightPorthole {
+  fill: none;
+  stroke: var(--color-cocoa);
+  stroke-width: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .planeGroup {
+    animation: 4.4s ease-in-out infinite plane-bob;
+  }
+}
+
+@keyframes plane-bob {
+  50% {
+    transform: translate(410px, 62px) rotate(-2deg);
+  }
+}
+
+@media (min-width: 1024px) {
+  .fork {
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(9rem, 16vw, 15rem);
+    padding-bottom: 8.5rem;
+  }
+
+  .wayLeft {
+    text-align: right;
+    align-items: flex-end;
+    order: 0;
+  }
+
+  .wayRight {
+    order: 0;
+  }
+
+  .signLeft {
+    margin-left: 0;
+    margin-right: calc(clamp(9rem, 16vw, 15rem) / -2 + 0.4rem);
+  }
+
+  .signRight {
+    margin-left: calc(clamp(9rem, 16vw, 15rem) / -2 + 0.4rem);
+  }
+
+  .post {
+    border: 3px solid var(--color-cocoa);
+    background:
+      repeating-linear-gradient(90deg, transparent 0 5px, rgba(42, 23, 14, 0.12) 5px 6px),
+      linear-gradient(90deg, #d38f45, #b8742f);
+    border-radius: 0.6rem 0.6rem 0.2rem 0.2rem;
+    width: 1.5rem;
+    display: block;
+    position: absolute;
+    top: -2.2rem;
+    bottom: 2.6rem;
+    left: 50%;
+    translate: -50%;
+  }
+
+  .forkTeddy {
+    width: clamp(11rem, 13vw, 13.5rem);
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    translate: -46%;
+  }
+}
+
+@media (max-width: 767px) {
+  .forkTeddy {
+    display: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .flight {
+    width: 86%;
+  }
+}
